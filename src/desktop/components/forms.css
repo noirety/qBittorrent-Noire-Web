@@ -1,0 +1,32 @@
+.ant-descriptions-item-content { overflow-wrap: anywhere; }
+.inline-actions, .inline-toolbar, .page-toolbar, .modal-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.inline-toolbar { margin-block: 8px; }
+.page-toolbar { padding: 10px 12px; min-height: 48px; }
+.page-toolbar + .page-toolbar { padding-top: 0; }
+.page-toolbar > nav { max-width: 100%; }
+.data-table .article-title, .data-table .log-message { min-width: 160px; max-width: 560px; white-space: normal; overflow-wrap: anywhere; }
+.data-table .ant-select { width: 100%; }
+
+.work-modal .ant-modal-body { max-height: min(74dvh, 750px); overflow: auto; }
+.modal-actions { justify-content: flex-end; margin-top: 14px; }
+.form-gap { display: grid; gap: 8px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; row-gap: 4px; }
+.form-grid > .field-wide { grid-column: 1 / -1; }
+.form-grid > .ant-checkbox-wrapper { align-self: center; margin-bottom: 10px; }
+.target-list { margin-block: 10px; padding-inline-start: 26px; max-height: 165px; overflow: auto; overflow-wrap: anywhere; }
+.settings-group { min-width: 0; margin: 12px 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.settings-group legend { padding-inline: 5px; color: var(--muted); font-weight: 650; }
+
+@media (max-width: 767px) {
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .data-table .article-title, .data-table .log-message { max-width: 300px; }
+}
+
+@media (max-width: 500px) {
+  .work-modal .ant-modal-body { max-height: 73dvh; }
+}

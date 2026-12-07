@@ -1,0 +1,35 @@
+.transfer-toolbar, .transfer-title, .transfer-search, .transfer-actions, .transfer-selection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.transfer-toolbar { gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.transfer-title h1 { min-width: 0; overflow: hidden; font-size: 18px; white-space: nowrap; text-overflow: ellipsis; }
+.transfer-title .ant-btn, .transfer-search .ant-btn { flex: none; }
+.transfer-count { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.transfer-search { flex: 1 0 104px; max-width: 286px; margin-inline-start: auto; }
+.transfer-search .main-search { flex: 1; min-width: 0; }
+.main-search .ant-input-prefix, .sidebar-search .ant-input-prefix { color: var(--muted); }
+.main-search input::-webkit-search-cancel-button { display: none; }
+.transfer-selection { gap: 3px; color: var(--accent); font-size: 13px; white-space: nowrap; }
+.transfer-selection-number { display: none; }
+.transfer-actions { flex: none; gap: 5px; }
+
+@media (min-width: 768px) and (max-width: 960px), (max-width: 600px) {
+  .transfer-bulk-label { display: none; }
+  .transfer-selection-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .transfer-selection-number { display: inline; font-variant-numeric: tabular-nums; }
+  .transfer-actions > .ant-btn { width: 26px; padding-inline: 0; }
+}
+
+@media (max-width: 767px) {
+  .transfer-toolbar { padding: 8px; gap: 6px; }
+  .transfer-title { gap: 5px; }
+  .transfer-title h1 { font-size: 16px; }
+  .transfer-search { flex-basis: 86px; gap: 3px; }
+}
+
+@media (max-width: 380px) {
+  .transfer-count { display: none; }
+}

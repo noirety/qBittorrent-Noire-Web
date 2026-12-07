@@ -1,0 +1,27 @@
+.transfer-stats { display: grid; gap: 22px; padding-block: 4px; font-variant-numeric: tabular-nums; }
+.transfer-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.transfer-stats-card.ant-card {
+  background: var(--surface-muted);
+  border-color: var(--line);
+}
+.transfer-stats-card[data-direction="download"] { --stats-direction: var(--download); }
+.transfer-stats-card[data-direction="upload"] { --stats-direction: var(--upload); }
+.transfer-stats-summary { display: grid; gap: 2px; margin: 0; white-space: nowrap; }
+.transfer-stats-summary > div, .transfer-stats-details > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.transfer-stats-details { margin: 8px 0 0; border-block-start: 1px solid var(--line); }
+.transfer-stats-details > div { padding-block: 8px; }
+.transfer-stats-details > div + div { border-block-start: 1px solid var(--line); }
+.transfer-stats dt { min-width: 0; color: var(--muted); font-size: 13px; }
+.transfer-stats dd { min-width: 0; margin: 0; color: var(--ink); font-weight: 600; text-align: end; overflow-wrap: anywhere; }
+.transfer-stats-session dt { display: flex; align-items: center; gap: 5px; font-weight: 600; }
+.transfer-stats-session :is(dt, dd) { color: var(--stats-direction); }
+.transfer-stats-session dt > span:not(.anticon) { color: var(--muted); font-size: 12px; font-weight: 400; }
+
+@media (max-width: 500px) {
+  .transfer-stats-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}

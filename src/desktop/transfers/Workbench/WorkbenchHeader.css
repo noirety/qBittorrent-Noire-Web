@@ -1,0 +1,76 @@
+.global-bar.ant-layout-header {
+  --header-inset: 18px;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 60px;
+  padding-inline: 0 var(--header-inset);
+  background: var(--surface-panel);
+  box-shadow: inset 0 -1px var(--line);
+  line-height: normal;
+}
+.global-tools, .global-add { display: flex; align-items: center; gap: 8px; }
+.global-brand {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  flex: none;
+  padding-inline: var(--header-inset);
+  background: var(--surface-sidebar);
+}
+.global-brand.global-brand-rss {
+  background: var(--surface-panel);
+  box-shadow: inset 0 -1px var(--line);
+}
+.global-brand-button.ant-btn {
+  gap: 8px;
+  height: auto;
+  padding: 0;
+  transition: none;
+}
+.global-brand-button.ant-btn,
+.global-brand .global-brand-button.ant-btn:is(:hover, :active) {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+.global-brand img { display: block; }
+.global-brand strong { color: var(--ink); font-size: 18px; letter-spacing: -.025em; }
+.primary-tabs { align-self: stretch; display: flex; min-width: 0; }
+.primary-tabs > .ant-tabs { display: flex; justify-content: center; }
+.primary-tabs .ant-tabs-nav { flex: 1; min-height: 59px; }
+.primary-tabs .ant-tabs-nav::before { border: 0; }
+.primary-tabs .ant-tabs-tab { font-size: 16px; font-weight: 550; }
+.global-tools { justify-content: flex-end; margin-inline-start: auto; }
+.global-add { margin-inline-end: 4px; }
+
+@media (width >= 768px) {
+  .global-bar.ant-layout-header {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr) auto;
+  }
+  .global-brand:not(.global-brand-rss) { border-inline-end: 1px solid var(--line); }
+  .primary-tabs { justify-self: start; max-inline-size: 100%; padding-inline-start: 12px; }
+  .primary-tabs > .ant-tabs { min-inline-size: 0; }
+}
+
+@media (min-width: 768px) and (max-width: 880px), (max-width: 560px) {
+  .global-add > .ant-btn { width: 34px; padding-inline: 0; }
+  .global-add > .ant-btn > span:last-child { display: none; }
+}
+
+@media (max-width: 767px) {
+  .global-bar.ant-layout-header { --header-inset: 8px; min-height: 49px; gap: 6px; }
+  .global-tools, .global-add { gap: 3px; }
+  .global-add { margin-inline-end: 1px; }
+  .global-brand strong { font-size: 16px; }
+}
+
+@media (max-width: 500px) {
+  .global-brand img { width: 28px; height: 28px; }
+}
+
+@media (max-width: 440px) {
+  .global-brand strong { display: none; }
+  :is(.global-add, .global-tools) > .ant-btn { width: 30px; padding-inline: 0; }
+}

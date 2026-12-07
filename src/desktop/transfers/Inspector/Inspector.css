@@ -1,0 +1,83 @@
+.inspector {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+.work-panel:has(> .inspector) > .table-scroll {
+  flex-basis: 62px;
+  min-height: 62px;
+}
+.inspector-body { position: relative; display: flex; flex-direction: column; min-height: 0; }
+.inspector-body > [aria-hidden="true"] { visibility: hidden; }
+.inspector-tab { position: absolute; inset: 0; }
+.inspector-torrent-name { margin-block-end: 6px; line-height: 20px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.inspector-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  padding: 6px 14px 7px;
+}
+.tracker-table { container: tracker-table / inline-size; }
+.tracker-table .ant-table.ant-table-small .ant-table-cell { padding-inline: 6px; }
+.tracker-table .ant-table.ant-table-small :is(.tracker-address, .tracker-message) { overflow-wrap: anywhere; }
+.tracker-table :is(.tracker-status, .tracker-count, .tracker-actions) { width: 1%; white-space: nowrap; }
+.tracker-table .status-tag { margin-inline-end: 0; }
+.tracker-compact-details { display: none; }
+@container tracker-table (max-width: 560px) {
+  .tracker-table .tracker-detail-column { display: none; }
+  .tracker-compact-details { display: grid; gap: 4px; margin-block-start: 4px; font-size: 12px; }
+  .tracker-compact-details .ant-typography { font-size: inherit; }
+}
+.inspector-content { --overview-value: #000; }
+:root[data-theme="dark"] .inspector-content { --overview-value: var(--ink); }
+.overview-progress { font-size: 13px; }
+.overview-progress-bar { flex: 1; min-width: 0; }
+.overview-progress-bar .ant-progress { display: block; line-height: 1; }
+.overview-progress-value.ant-typography { color: var(--overview-value); font-variant-numeric: tabular-nums; }
+.piece-strip { display: flex; overflow: hidden; border-radius: 4px; min-height: 10px; background: var(--piece-missing); }
+.piece-strip span { flex: 1; background: var(--piece-missing); }
+.piece-strip .piece-1 { background: var(--piece-partial); }
+.piece-strip .piece-2 { background: var(--piece-complete); }
+.overview-card h3 { font-size: 14px; }
+.overview-progress .ant-typography-secondary { color: var(--muted); }
+.overview-fields .ant-descriptions-view > table { width: 100%; }
+.overview-fields.ant-descriptions-small > .ant-descriptions-view .ant-descriptions-row:not(:last-child) > td {
+  padding-block-end: 2px;
+}
+.overview-fields .ant-descriptions-item-label, .overview-fields .ant-descriptions-item-content { font-size: 13px; line-height: 18px; }
+.overview-fields .ant-descriptions-item-label {
+  flex: 0 1 auto;
+  max-inline-size: 49%;
+  padding-inline-end: 6px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.overview-fields .ant-descriptions-item-label::after { display: none; }
+.overview-information td[colspan="2"] .ant-descriptions-item-label { flex: 0 0 80px; }
+.overview-fields.ant-descriptions .ant-descriptions-item-content { color: var(--overview-value); font-variant-numeric: tabular-nums; }
+.overview-save-path.ant-typography, .overview-comment.ant-typography {
+  color: inherit;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.overview-comment.ant-typography { color: #e60; }
+.file-name { display: inline-flex; align-items: center; gap: 6px; }
+
+@media (max-width: 767px) {
+  .inspector-scroll { padding: 6px 9px 3px; }
+  .work-panel:has(> .inspector) > .transfer-toolbar,
+  .work-panel:has(> .inspector) .detail-toolbar .list-pagination,
+  .app:has(.workbench:not([hidden]) .inspector) > .status-bar { display: none; }
+  .work-panel:has(> .inspector) > .table-scroll { flex-basis: 0; min-height: 0; }
+  .overview-fields .ant-descriptions-item-container { flex-direction: column; }
+  .overview-fields td .ant-descriptions-item-label {
+    flex-basis: auto;
+    max-inline-size: none;
+  }
+  .overview-fields .ant-descriptions-item-label, .overview-fields .ant-descriptions-item-content { font-size: 12px; line-height: 16px; }
+}

@@ -1,0 +1,246 @@
+.page {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  background: var(--mobile-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.header,
+.filters {
+  flex: none;
+  padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right));
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-block: 12px 8px;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.headerActions :global(.adm-button),
+.filters :global(.adm-button) {
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+.iconButton {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 19px;
+}
+
+.filters {
+  display: flex;
+  min-width: 0;
+  gap: 8px;
+  padding-block: 0 9px;
+}
+
+.filters :global(.adm-button) {
+  font-size: 14px;
+  white-space: nowrap;
+  --adm-button-border-color: var(--mobile-rule);
+}
+
+.filters .feedTrigger {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 10px;
+  color: var(--mobile-ink);
+}
+
+.feedTrigger > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.feedTrigger > span > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: start;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  border-block: 1px solid var(--mobile-rule);
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+
+.emptyFeeds {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 28px 14px;
+}
+
+.emptyFeeds :global(.adm-button) {
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+.articles {
+  --border-top: 0;
+  --border-bottom: 0;
+  --padding-left: 14px;
+  --padding-right: 14px;
+}
+
+.articleHeading,
+.articleDetails {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.articleHeading > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--mobile-ink);
+  font-size: var(--adm-font-size-6);
+  font-weight: 650;
+}
+
+.article[data-read='true'] .articleHeading > :first-child {
+  color: var(--mobile-soft-ink);
+  font-weight: 480;
+}
+
+.articleDetails {
+  padding-top: 3px;
+  color: var(--mobile-soft-ink);
+  font-size: 12px;
+}
+
+.articleFeed {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.articleDetails time {
+  white-space: nowrap;
+}
+
+.articleActions {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.articleActions :global(.adm-button) {
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+.sheet,
+.actionGroup {
+  display: grid;
+  gap: 8px;
+}
+
+.sheet {
+  padding: 12px 14px;
+}
+
+.sheet :global(.adm-button) {
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+.actionGroup h3 {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  color: var(--mobile-soft-ink);
+}
+
+.actionGroup + .actionGroup {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--mobile-rule);
+}
+
+.feedRows {
+  border: 1px solid var(--mobile-rule);
+  border-radius: 8px;
+  background: var(--mobile-surface);
+}
+
+.feedRows .feedRow {
+  border-radius: 0;
+}
+
+.feedRow + .feedRow {
+  border-top: 1px solid var(--mobile-rule);
+}
+
+.feedRow > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: start;
+}
+
+.feedName, .ruleName {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.feedRow[aria-pressed='true'] {
+  background: var(--mobile-selected);
+  color: var(--mobile-ink);
+  font-weight: 650;
+}
+
+.ruleFeeds {
+  display: grid;
+  gap: 8px;
+}
+
+.ruleFeeds :global(.adm-checkbox) {
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+.ruleOptionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.rulePreview {
+  padding: 12px 14px;
+  overflow-wrap: anywhere;
+}
+
+.rulePreview ul {
+  padding-inline-start: 20px;
+}
+
+@media (max-width: 360px) {
+  .header, .filters {
+    padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right));
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.stage/
+.env
+.env.*
+*.torrent
+playwright-report/
+test-results/
+
+# Local reference material and original screenshot.
+/docs/qBittorrent 官方文档/
+/docs/qbittorrent-tray.svg
+/docs/qbittorrent首页.png

@@ -1,0 +1,26 @@
+{
+  "name": "qbittorrent-noire-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && node scripts/package.mjs"
+  },
+  "dependencies": {
+    "@ant-design/icons": "6.3.4",
+    "@noble/hashes": "2.0.1",
+    "antd": "6.7.2",
+    "antd-mobile": "5.43.0",
+    "i18next": "27.2.10",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-i18next": "18.0.3"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0"
+  }
+}

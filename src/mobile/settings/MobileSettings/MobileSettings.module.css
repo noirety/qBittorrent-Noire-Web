@@ -1,0 +1,82 @@
+.settings {
+    display: grid;
+    gap: 14px;
+    padding: 14px 16px 0;
+}
+
+.settingsGroup > h2 {
+    margin: 0 0 6px 2px;
+    color: var(--mobile-soft-ink);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.settingsRows {
+    border: 1px solid var(--mobile-rule);
+    border-radius: 12px;
+    background: var(--mobile-surface);
+    overflow: hidden;
+    --border-top: 0;
+    --border-bottom: 0;
+    --padding-left: 12px;
+    --padding-right: 12px;
+    --align-items: center;
+}
+
+.settingsRows :global(.adm-list-item-content) {
+    min-height: 50px;
+}
+.settingsLabel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+    font-weight: normal;
+}
+
+.settingsIcon {
+    display: grid;
+    flex: 0 0 30px;
+    height: 30px;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--mobile-selected);
+    color: var(--mobile-accent);
+    font-size: 16px;
+    line-height: 1;
+}
+
+.settingsAction {
+    padding-left: 0;
+}
+
+.settingsAction :global(.adm-list-item-content) {
+    padding-right: 0;
+}
+
+.settingsAction :global(.adm-list-item-content-main) {
+    padding-block: 0;
+}
+
+.settingsAction :global(.adm-button) {
+    padding: 8px 12px;
+    min-height: 49px;
+}
+
+.settingsAction :global(.adm-button) > span,
+.settingsDetail {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.settingsAction :global(.adm-button) > span {
+    justify-content: space-between;
+    text-align: start;
+}
+
+.settingsDetail {
+    color: var(--mobile-soft-ink);
+    font-size: 13px;
+}

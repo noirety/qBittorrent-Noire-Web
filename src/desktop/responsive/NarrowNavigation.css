@@ -1,0 +1,7 @@
+.mobile-navigation { flex: none; background: var(--surface-panel); border-top: 1px solid var(--line); color: var(--ink); }
+.mobile-navigation .adm-tab-bar-item { color: var(--muted); }
+.mobile-navigation .adm-tab-bar-item-active { color: var(--accent); }
+.mobile-filters { max-height: 84dvh; border-radius: 12px 12px 0 0; overflow: hidden; }
+.mobile-filters .sidebar { max-height: 84dvh; padding-bottom: env(safe-area-inset-bottom); border: 0; border-radius: 0; }
+.mobile-filter-close.ant-btn { position: absolute; z-index: 1; inset-block-start: 4px; inset-inline-end: 8px; }
+.mobile-filters .filter-group:first-child > .ant-collapse-item > .ant-collapse-header { margin-inline-end: 36px; }

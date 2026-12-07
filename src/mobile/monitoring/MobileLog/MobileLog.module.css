@@ -1,0 +1,73 @@
+.logPage > [data-page-scroll],
+.logBody {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.logPage > [data-page-scroll] {
+    overflow: hidden;
+}
+
+.logPage > [data-page-scroll] > :global(.adm-tabs),
+.levels,
+.refresh,
+.pagination {
+    flex: none;
+}
+
+.logBody {
+    gap: 8px;
+    padding: 10px 16px 0;
+}
+
+.logList {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.levels {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.levels .level {
+    padding-inline: 4px;
+    border-color: var(--mobile-rule);
+    border-radius: 8px;
+    font-size: var(--adm-font-size-5);
+    overflow-wrap: anywhere;
+}
+
+.levels .level[aria-pressed='true'] {
+    border-color: var(--mobile-accent);
+    background: var(--mobile-selected);
+}
+
+.refresh,
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 6px;
+    font-size: var(--adm-font-size-5);
+}
+
+.refresh {
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--mobile-rule);
+}
+
+.refresh :global(.adm-checkbox) {
+    --font-size: var(--adm-font-size-5);
+    min-height: 42px;
+}
+
+.pagination {
+    color: var(--mobile-soft-ink);
+}

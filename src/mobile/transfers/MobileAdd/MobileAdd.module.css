@@ -1,0 +1,126 @@
+.addPage :global(.mobile-form) {
+    gap: 7px;
+    padding-block: 8px;
+    --mobile-field-label-weight: 400;
+}
+
+.filePage > [data-page-scroll] {
+    scrollbar-width: none;
+}
+
+.filePage > [data-page-scroll]::-webkit-scrollbar {
+    display: none;
+}
+
+.addPage .sourceTabs {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.sourceTabs :global(.adm-tabs-tab) {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+}
+
+.sources {
+    display: grid;
+}
+
+.sources > div {
+    grid-area: 1 / 1;
+    min-width: 0;
+}
+
+.sources > div[aria-hidden='true'] {
+    visibility: hidden;
+}
+
+.linkSource {
+    contain: size;
+}
+
+.linkSource :global(.mobile-field) {
+    height: 100%;
+    grid-template-rows: auto minmax(0, 1fr);
+}
+
+.linkSource :global(.adm-text-area-element) {
+    height: 100%;
+}
+
+.fileSource {
+    display: grid;
+    gap: 4px;
+}
+
+.fileSource .chooseFileButton {
+    min-height: 96px;
+}
+
+.fileSummary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--mobile-soft-ink);
+    font-size: 13px;
+}
+
+.fileSummary[data-empty='true'] {
+    visibility: hidden;
+}
+
+.options,
+.flags {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 10px;
+}
+
+.options {
+    row-gap: 6px;
+}
+
+.options > :global(.mobile-field) {
+    align-content: end;
+    gap: 3px;
+}
+
+.options > :global(.mobile-field) > :is(:global(.adm-input), :global(.mobile-choice)) {
+    padding: 5px 8px;
+}
+
+.options :global(.mobile-choice) {
+    font-size: 14px;
+}
+
+.options :global(.mobile-choice) > span {
+    gap: 4px;
+}
+
+.options :global(.mobile-choice) > span > span:last-child {
+    flex: none;
+}
+
+.flags :global(.adm-checkbox) {
+    min-height: 40px;
+    --font-size: 13px;
+    --icon-size: 18px;
+}
+
+.legacyCookie {
+    /* Keep the dialog sized to the file form while allowing this field to scroll into view. */
+    block-size: 0;
+}
+
+.legacyCookie :global(.mobile-field) {
+    padding-block: 9px 10px;
+}
+
+.results {
+    display: grid;
+    gap: 8px;
+    padding: 10px 16px;
+}

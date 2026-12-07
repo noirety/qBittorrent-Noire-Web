@@ -1,0 +1,38 @@
+.secondary-page { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: auto; padding: 18px; }
+.page-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+.section-card { min-width: 0; overflow: hidden; }
+.section-card .notice { margin-inline: 10px; }
+.rss-layout {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(200px, 244px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 12px;
+  min-height: 220px;
+}
+.rss-feeds.section-card { align-self: start; max-height: 100%; overflow: auto; }
+.rss-feeds .ant-menu-inline { border-inline-end: 0; }
+.rss-feed-label { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.rss-feed-label .ant-tag { margin: 0; }
+.rss-articles-body { display: flex; flex-direction: column; height: 100%; }
+.rss-article-scroll { flex: 1; min-height: 0; overflow: auto; }
+.rss-article-scroll .ant-table-content > table { width: max-content; min-width: 100%; }
+.rss-article-scroll .ant-table-thead > tr > th { position: sticky; inset-block-start: 0; z-index: 1; }
+.rss-article-pagination {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 43px;
+  padding-inline: 8px;
+  border-top: 1px solid var(--line);
+}
+.data-table .article-date { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rule-preview { padding: 10px; background: var(--surface-muted); border-radius: 8px; overflow-wrap: anywhere; }
+
+@media (max-width: 767px) {
+  .page-heading h1 { font-size: 20px; }
+  .secondary-page { padding: 10px; }
+  .rss-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .rss-select { width: 100%; }
+}

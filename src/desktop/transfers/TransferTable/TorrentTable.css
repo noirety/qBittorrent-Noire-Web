@@ -1,0 +1,94 @@
+.table-scroll { position: relative; flex: 1 1 160px; min-height: 74px; min-width: 0; overflow: hidden; }
+.table-scroll > .torrent-table { position: absolute; inset: 0; }
+.table-scroll :is(.ant-table-wrapper, .ant-spin, .ant-spin-nested-loading, .ant-spin-container, .ant-table, .ant-table-container, .ant-table-content) {
+  height: 100%;
+}
+.table-scroll .ant-table-content {
+  /* Ant Design sets overflow-y: hidden inline when only scroll.x is configured. */
+  overflow-y: auto !important;
+  overscroll-behavior-x: none;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+}
+.table-scroll .ant-table-content:has(.virtual-torrent-body) { overflow-anchor: none; }
+/* Fixed columns already stick horizontally. Give each header cell the vertical offset too. */
+.torrent-table .ant-table-thead > tr > .ant-table-cell { position: sticky; inset-block-start: 0; }
+.torrent-table .ant-table-thead > tr > .ant-table-cell:not(.ant-table-cell-fix) { z-index: 1; }
+.torrent-table .ant-table-tbody { isolation: isolate; }
+.torrent-table .ant-table-tbody > tr:last-child > .ant-table-cell { border-bottom: 0; }
+.virtual-torrent-body > .ant-table-row { height: var(--torrent-row-height); }
+.torrent-table .virtual-torrent-body > .torrent-spacer > td { padding: 0; border: 0; }
+.torrent-table .ant-table-column-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.torrent-table .ant-table-column-sorter { flex: none; }
+.table-scroll:has(.ant-table-placeholder) .ant-table-content > table { height: 100%; }
+.fixed-column-widths .ant-table-content > table { min-width: 0 !important; }
+.torrent-table { font-variant-numeric: tabular-nums; }
+.torrent-table .ant-table-cell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.torrent-table .ant-table-cell { font-size: 12px; }
+.torrent-table th.ant-table-cell { font-weight: 550; }
+.torrent-table table tr > .ant-table-selection-column { padding-inline: 3px; text-overflow: clip; }
+.torrent-table .ant-table.ant-table-small .ant-table-tbody > tr > .torrent-action-cell {
+  padding-inline: 3px;
+  text-overflow: clip;
+}
+.torrent-table th:has(> .column-resize) { padding-inline-end: 10px; }
+.torrent-table td.sequence-cell { color: var(--muted); font-size: 11px; }
+.torrent-table .row-focused > .ant-table-cell { background: var(--selected-bg); }
+.torrent-table :is(.row-focused, .ant-table-row-selected) > .ant-table-cell,
+.torrent-table :is(.row-focused, .ant-table-row-selected) .torrent-name-button.ant-btn { color: var(--selected-ink); }
+.torrent-table .ant-tag { margin-inline-end: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.status-tag.ant-tag { background: var(--status-idle-bg); color: var(--muted); font-weight: 550; }
+.status-tag[data-status="seeding"] { background: var(--status-seeding-bg); color: var(--success); }
+.status-tag[data-status="downloading"] { background: var(--status-downloading-bg); color: var(--download); }
+.status-tag[data-status="checking"] { background: var(--status-checking-bg); color: var(--warning); }
+.status-tag[data-status="errored"] { background: var(--status-error-bg); color: var(--error); }
+.status-tag::before {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-inline-end: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+  vertical-align: .18em;
+}
+.torrent-progress { display: flex; align-items: center; gap: 7px; }
+.torrent-progress .ant-progress { min-width: 0; line-height: 1; }
+.torrent-progress small { flex: none; min-width: 32px; color: var(--muted); font-size: 11px; }
+.torrent-name-button.ant-btn {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 0;
+  height: auto;
+  font-size: inherit;
+  text-align: start;
+}
+.torrent-name { display: grid; min-width: 0; max-width: 100%; }
+.torrent-name strong, .torrent-name small { overflow: hidden; text-overflow: ellipsis; }
+.torrent-name strong { font-weight: 600; }
+.torrent-name small { color: var(--muted); font-size: 10px; line-height: 1.35; }
+.save-path-cell { display: flex; align-items: center; gap: 5px; }
+.save-path-cell > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.save-path-cell .ant-btn { flex: none; color: var(--muted); }
+.column-resize {
+  position: absolute;
+  z-index: 2;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+}
+.column-resize::after {
+  position: absolute;
+  inset-block: 7px;
+  inset-inline-end: 0;
+  inline-size: 1px;
+  background: var(--control-border);
+  content: '';
+}
+.column-resize:is(:hover, :focus-visible)::after { inline-size: 2px; background: var(--accent); }

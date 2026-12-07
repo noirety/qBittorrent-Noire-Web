@@ -1,0 +1,72 @@
+html[data-interface='mobile'] {
+  --mobile-canvas: var(--surface-workspace);
+  --mobile-surface: var(--surface-panel);
+  --mobile-ink: var(--ink);
+  --mobile-soft-ink: var(--muted);
+  --mobile-rule: var(--line);
+  --mobile-accent: var(--accent);
+  --mobile-selected: var(--selected-bg);
+  --mobile-green: var(--success);
+  --mobile-red: var(--error);
+  --theme-info: var(--download);
+  --theme-warning: var(--warning);
+  --adm-color-light: var(--control-border);
+  --adm-color-text-light-solid: var(--on-accent);
+  --adm-font-family: Inter, 'Segoe UI', 'Microsoft YaHei UI', -apple-system, sans-serif;
+}
+
+html[data-interface='mobile'] body {
+  overflow: hidden;
+  background: var(--mobile-canvas);
+  color: var(--mobile-ink);
+  font-family: var(--adm-font-family);
+}
+
+html[data-interface='mobile'] .adm-button-primary:not(.adm-button-fill-outline, .adm-button-fill-none) {
+  --text-color: var(--on-accent);
+}
+
+html[data-interface='mobile'] .adm-list {
+  --border-inner: solid 1px var(--mobile-rule);
+}
+
+html[data-interface='mobile'] .adm-list-item-content-main {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+html[data-interface='mobile'] :is(.adm-input, .adm-text-area) {
+  --font-size: 16px;
+}
+.mobile-loading { padding: 24px; text-align: center; color: var(--muted); }
+.mobile-form { display: grid; gap: 13px; padding: 14px 16px; }
+.mobile-field { display: grid; min-width: 0; gap: 5px; }
+.mobile-field-label { font-size: 13px; font-weight: var(--mobile-field-label-weight, 620); color: var(--muted); }
+.mobile-field small { color: var(--muted); }
+.mobile-field > :is(.adm-input, .adm-text-area, .mobile-choice) {
+  padding: 8px 10px;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-panel);
+}
+.mobile-field :is(.adm-input, .adm-text-area):focus-within { border-color: var(--accent); }
+.mobile-inline { display: flex; flex-wrap: wrap; align-items: start; gap: 8px; }
+.mobile-inline > * { flex: 1 1 0; min-width: 0; }
+.mobile-card { border: 1px solid var(--line); border-radius: 10px; background: var(--surface-panel); overflow: hidden; }
+.mobile-card > .adm-list { --border-bottom: 0; --border-top: 0; }
+.mobile-title { padding: 10px 12px 0; }
+.mobile-kv { display: grid; margin: 0; }
+.mobile-kv > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.mobile-kv > div:last-child { border-bottom: 0; }
+.mobile-kv dt { color: var(--muted); flex-shrink: 0; }
+.mobile-kv dd { text-align: end; overflow-wrap: anywhere; margin: 0; }
+.mobile-results { max-height: 210px; overflow-y: auto; }
+.mobile-details-stack { display: grid; gap: 6px; }
+.mobile-target-list { margin: 0; padding-inline-start: 22px; max-height: 28dvh; overflow: auto; overflow-wrap: anywhere; }
+.mobile-connection-limit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(86px, 32%); align-items: center; gap: 8px; }
+.mobile-choice > span { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mobile-choice > span > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; }
+.mobile-field .mobile-rate-input { display: flex; align-items: stretch; gap: 6px; }
+.mobile-rate-input .adm-input { flex: 1; min-width: 0; min-height: 42px; padding-inline: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-panel); }
+.mobile-rate-input .adm-button { min-height: 42px; white-space: nowrap; }
